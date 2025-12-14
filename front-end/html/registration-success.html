@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Successful | EventReg</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <style>
+    .success-icon {
+      font-size: 50px;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+    .success-details {
+      margin-top: 15px;
+      font-size: 15px;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body class="auth-page event-register-page">
+
+  <div class="auth-wrapper">
+    <div class="auth-card" style="text-align:center">
+
+      <div class="success-icon">✅</div>
+
+      <h2 style="color:#1e3c72">Registration Successful</h2>
+      <p>You have successfully registered for the event.</p>
+
+      <div class="success-details">
+        <p><strong>Event:</strong> <span id="eventName"></span></p>
+        <p><strong>Email:</strong> <span id="email"></span></p>
+      </div>
+
+      <a href="index.html" class="primary-btn" style="margin-top:20px; display:inline-block;">
+        Back to Events
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("eventName").textContent = params.get("event");
+    document.getElementById("email").textContent = params.get("email");
+  </script>
+
+</body>
+</html>

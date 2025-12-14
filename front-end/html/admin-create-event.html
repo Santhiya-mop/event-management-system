@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin – Create Event | EventReg</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body class="auth-page admin-page">
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+
+      <div class="admin-title">Admin – Create Event</div>
+      <div class="admin-note">
+        Create new events that will be visible to users
+      </div>
+
+      <form id="createEventForm">
+
+        <div class="field">
+          <label>Event Name</label>
+          <input type="text" id="eventName" placeholder="Enter event name" required />
+        </div>
+
+        <div class="field">
+          <label>Event Date</label>
+          <input type="date" id="eventDate" required />
+        </div>
+
+        <div class="field">
+          <label>Event Description</label>
+          <input
+            type="text"
+            id="eventDesc"
+            placeholder="Enter event description"
+            required
+          />
+        </div>
+
+        <button type="submit" class="primary-btn">
+          Create Event
+        </button>
+
+        <div class="success-text" id="successMsg">
+          Event created successfully!
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("createEventForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("eventName").value.trim();
+      const date = document.getElementById("eventDate").value;
+      const desc = document.getElementById("eventDesc").value.trim();
+
+      if (!name || !date || !desc) return;
+
+      const events = JSON.parse(localStorage.getItem("events")) || [];
+
+      events.push({ name, date, desc });
+
+      localStorage.setItem("events", JSON.stringify(events));
+
+      document.getElementById("successMsg").style.display = "block";
+      this.reset();
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>

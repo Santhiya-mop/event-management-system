@@ -1,0 +1,132 @@
+/* EVENTS PAGE BACKGROUND */
+/* EVENTS PAGE BACKGROUND */
+.app-body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+
+  background:
+    linear-gradient(
+      rgba(244, 247, 251, 0.25),
+      rgba(244, 247, 251, 0.25)
+    ),
+    url("../images/index-bg.jpg") no-repeat center center / cover;
+}
+
+
+/* HEADER */
+.topbar {
+  width: 100%;
+  background: #1e3c72;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* HEADER INNER WRAPPER (matches HTML) */
+.topbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* BRAND */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.8px;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+/* NAVIGATION */
+.topbar nav {
+  display: flex;
+  align-items: center;
+}
+
+.topbar nav a {
+  margin-left: 48px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.topbar nav a:hover {
+  text-decoration: underline;
+}
+
+/* PAGE CONTAINER */
+.container,
+.page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* PAGE TITLE */
+.page-title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 40px 0 50px;
+  color: #1e3c72;
+}
+
+/* EVENTS GRID */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* EVENT CARD */
+.event-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card h3 {
+  margin-bottom: 10px;
+  color: #1e3c72;
+}
+
+.event-card .date {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.event-card .desc {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+/* REGISTER BUTTON */
+.card-btn {
+  margin-top: auto;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #1e3c72;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.card-btn:hover {
+  background: #16325c;
+}

@@ -1,0 +1,28 @@
+/* ================================
+   ADMIN TITLE
+================================ */
+.admin-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e3c72;
+  margin-bottom: 6px;
+}
+
+.admin-note {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 22px;
+}
+
+/* ================================
+   SUCCESS MESSAGE
+================================ */
+.success-text {
+  color: #28a745;
+  text-align: center;
+  margin-top: 15px;
+  display: none;
+  font-weight: 600;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Online Event Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <style>
+    .error-text {
+      color: #d93025;
+      font-size: 12px;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-input {
+      border-color: #d93025 !important;
+    }
+  </style>
+</head>
+
+<body class="auth-page login-page">
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+
+      <div class="auth-header">
+        <div class="logo">
+          <span class="logo-icon">🎟️</span>
+          <span class="logo-text">EventReg</span>
+        </div>
+        <h1>Welcome Back</h1>
+        <p>Login to manage and join events</p>
+      </div>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="text" id="email" placeholder="username@gmail.com" required />
+          <div class="error-text" id="emailError">
+            Enter a valid Gmail address
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="primary-btn">Login</button>
+
+        <div class="auth-footer">
+          <span>Don’t have an account?</span>
+          <a href="register.html">Register</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const emailError = document.getElementById("emailError");
+
+    const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+    emailInput.addEventListener("input", () => {
+      if (gmailPattern.test(emailInput.value)) {
+        emailError.style.display = "none";
+        emailInput.classList.remove("error-input");
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (!gmailPattern.test(emailInput.value)) {
+        emailError.style.display = "block";
+        emailInput.classList.add("error-input");
+        return;
+      }
+
+      // 🔥 REAL BACKEND CALL (THIS IS THE INTEGRATION)
+      fetch("http://localhost:3000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: emailInput.value,
+          password: passwordInput.value
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log("Backend response:", data);
+
+        if (data.message === "Login successful") {
+          alert("Login successful!");
+          window.location.href = "index.html";
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("Backend connection failed");
+      });
+    });
+  </script>
+
+</body>
+</html>

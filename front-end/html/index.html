@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Events | Online Event Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/events.css" />
+</head>
+
+<body class="app-body">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-container">
+      <div class="brand">
+        <span class="logo-icon">🎟️</span>
+        <span class="logo-text">EventReg</span>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">Events</a>
+        <a href="login.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page">
+    <h1 class="page-title">Upcoming Events</h1>
+
+    <div class="events-grid" id="eventsGrid">
+
+      <!-- DEFAULT EVENTS (Always present) -->
+      <div class="event-card">
+        <h3>Tech Symposium 2025</h3>
+        <p class="date">15 Jan 2025</p>
+        <p class="desc">
+          A one-day technical symposium with workshops and expert talks.
+        </p>
+        <a href="event-register.html?event=Tech Symposium 2025" class="card-btn">
+          Register
+        </a>
+      </div>
+
+      <div class="event-card">
+        <h3>AI & ML Workshop</h3>
+        <p class="date">22 Jan 2025</p>
+        <p class="desc">
+          Hands-on workshop covering fundamentals of Artificial Intelligence.
+        </p>
+        <a href="event-register.html?event=AI & ML Workshop" class="card-btn">
+          Register
+        </a>
+      </div>
+
+      <div class="event-card">
+        <h3>Cultural Fest</h3>
+        <p class="date">05 Feb 2025</p>
+        <p class="desc">
+          A vibrant cultural festival with music, dance, and competitions.
+        </p>
+        <a href="event-register.html?event=Cultural Fest" class="card-btn">
+          Register
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const eventsGrid = document.getElementById("eventsGrid");
+
+    // Load admin-created events
+    const storedEvents = JSON.parse(localStorage.getItem("events")) || [];
+
+    // Keep track of existing event names + dates to avoid duplicates
+    const existingKeys = new Set();
+
+    // Add default events to set
+    existingKeys.add("Tech Symposium 2025|15 Jan 2025");
+    existingKeys.add("AI & ML Workshop|22 Jan 2025");
+    existingKeys.add("Cultural Fest|05 Feb 2025");
+
+    storedEvents.forEach(event => {
+      const key = `${event.name}|${event.date}`;
+
+      // Skip duplicates
+      if (existingKeys.has(key)) return;
+
+      existingKeys.add(key);
+
+      const card = document.createElement("div");
+      card.className = "event-card";
+
+      card.innerHTML = `
+        <h3>${event.name}</h3>
+        <p class="date">${event.date}</p>
+        <p class="desc">${event.desc}</p>
+        <a href="event-register.html?event=${encodeURIComponent(event.name)}" class="card-btn">
+          Register
+        </a>
+      `;
+
+      eventsGrid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
